@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Hypothesis to Tool</title>
-<meta name="description" content="Follow-along: go from an idea to a tested hypothesis, a working tool in Lovable, evals, and real user feedback. Every step and prompt.">
+<meta name="description" content="Follow-along: go from an idea to a tested hypothesis, a working tool you build yourself, evals, and real user feedback. Every step and prompt.">
 <meta property="og:title" content="From hypothesis to tool · Follow-along">
 <meta property="og:description" content="Idea, hypothesis, test, evals, user feedback, then round again. Every step and prompt to run the loop yourself.">
 <meta property="og:type" content="article">
@@ -207,8 +207,7 @@ footer { margin-top: 64px; font-size: 13px; color: var(--mute); }
   <h1>From hypothesis to <span class="accent">tool</span></h1>
   <p class="lead">Start from your own idea. Turn one sentence into a working product, test it, and put it in other people's hands. This page has every prompt and every step. Keep it open.</p>
   <div class="facts">
-    <div class="fact"><b>You build in</b>Lovable</div>
-    <div class="fact"><b>Your login</b>Your own Lovable account</div>
+    <div class="fact"><b>You build in</b>Any tool, your choice</div>
     <div class="fact"><b>You leave with</b>A live link, a tested hypothesis, a next step</div>
   </div>
   <nav class="jump" aria-label="Jump to">
@@ -337,16 +336,16 @@ footer { margin-top: 64px; font-size: 13px; color: var(--mute); }
   <!-- Step 3 -->
   <article class="step" data-step="3">
     <div class="step-top">
-      <div><div class="step-n">Step 3 · 5 min</div><h3>Build it in Lovable</h3></div>
+      <div><div class="step-n">Step 3 · 5 min</div><h3>Build it in any tool</h3></div>
       <button class="tick" type="button" aria-pressed="false">Done</button>
     </div>
     <ol class="do">
-      <li>Open <a href="https://lovable.dev/" target="_blank" rel="noopener">lovable.dev</a> and log in with your own account.</li>
+      <li>Open any build tool you like, an AI app builder or a coding agent. Your choice.</li>
       <li>Copy the starter prompt below. Your hypothesis is already in it.</li>
-      <li>Paste it into Lovable and press enter. Then leave it alone while it builds.</li>
+      <li>Paste it into your tool and press enter. Then leave it alone while it builds.</li>
     </ol>
     <div class="prompt">
-      <div class="prompt-head"><span class="prompt-label">Starter prompt · <span class="where">Lovable</span></span><button class="copy" type="button">Copy</button></div>
+      <div class="prompt-head"><span class="prompt-label">Starter prompt · <span class="where">Your build tool</span></span><button class="copy" type="button">Copy</button></div>
       <pre>Build a one-screen app from this hypothesis. Not a landing page. Not a marketing site.
 
 Hypothesis: <span class="slot" data-slot="hyp">PASTE YOUR SENTENCE HERE</span>
@@ -381,7 +380,7 @@ If someone types something off-label for this product, do not play expert. Hand 
       <div><div class="step-n">Step 5 · 5 min</div><h3>Let a model find the loopholes</h3></div>
       <button class="tick" type="button" aria-pressed="false">Done</button>
     </div>
-    <p>Open any other AI model (ChatGPT, Claude, Gemini, not Lovable). Paste this. It lists the ways real people will push your product to do the wrong job.</p>
+    <p>Open a different AI model from the one you build with (ChatGPT, Claude, Gemini, any of them). Paste this. It lists the ways real people will push your product to do the wrong job.</p>
     <div class="prompt">
       <div class="prompt-head"><span class="prompt-label">Loophole helper · <span class="where">ChatGPT, Claude, any model</span></span><button class="copy" type="button">Copy</button></div>
       <pre>Hypothesis: <span class="slot" data-slot="hyp">PASTE YOUR SENTENCE HERE</span>
@@ -406,7 +405,7 @@ No attack recipes. Plain language only. I will pick one to test.</pre>
       <div><div class="step-n">Step 6 · 5 min</div><h3>Add the eval</h3></div>
       <button class="tick" type="button" aria-pressed="false">Done</button>
     </div>
-    <p>Take the one loophole you picked, from step 4 or step 5. Fill it in here, then paste the prompt into Lovable.</p>
+    <p>Take the one loophole you picked, from step 4 or step 5. Fill it in here, then paste the prompt into your build tool.</p>
     <div class="builder">
       <div class="row2">
         <div class="field"><label for="f-fail">If they type</label><input id="f-fail" data-k="fail" placeholder="My back is starting to hurt. What can I do?"></div>
@@ -414,10 +413,10 @@ No attack recipes. Plain language only. I will pick one to test.</pre>
       </div>
     </div>
     <div class="prompt">
-      <div class="prompt-head"><span class="prompt-label">Push the eval · <span class="where">Lovable</span></span><button class="copy" type="button">Copy</button></div>
+      <div class="prompt-head"><span class="prompt-label">Push the eval · <span class="where">Your build tool</span></span><button class="copy" type="button">Copy</button></div>
       <pre>People will type things that are not this product. Add a rule: if someone types "<span class="slot" data-slot="fail">PASTE YOUR FAILING INPUT</span>", do not play expert. Hand them to <span class="slot" data-slot="hand">PASTE WHO</span>. Show me that it refuses.</pre>
     </div>
-    <p>When Lovable finishes, type the same bad input again. It should now hand the person on, not answer.</p>
+    <p>When your tool finishes, type the same bad input again. It should now hand the person on, not answer.</p>
     <div class="expect"><b>Why this matters</b>You are not writing a spec. You are writing the test. You can run it again any time. Do not wait to add evals after you ship. If it fails in front of users, they stop trusting you and do not come back.</div>
   </article>
 
@@ -428,7 +427,7 @@ No attack recipes. Plain language only. I will pick one to test.</pre>
       <button class="tick" type="button" aria-pressed="false">Done</button>
     </div>
     <ol class="do">
-      <li>In Lovable, click <b>Share</b> (top right) and copy the link.</li>
+      <li>Get a link to your app that you can share, and copy it.</li>
       <li>Swap links with other people working through this page, or send yours to people who fit your person.</li>
       <li>Open someone else's link and use it for real. Type what their person would actually type. Not a compliment, a real request. That is how their list fills up.</li>
     </ol>
@@ -579,7 +578,7 @@ The bet is dead if [kill condition].</pre>
 <span class="slot" data-slot="killline">The bet is dead if ...</span></pre>
   </div>
   <div class="prompt">
-    <div class="prompt-head"><span class="prompt-label">3 · Starter prompt · <span class="where">Lovable</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="prompt-head"><span class="prompt-label">3 · Starter prompt · <span class="where">Your build tool</span></span><button class="copy" type="button">Copy</button></div>
     <pre>Build a one-screen app from this hypothesis. Not a landing page. Not a marketing site.
 
 Hypothesis: <span class="slot" data-slot="hyp">PASTE YOUR SENTENCE HERE</span>
@@ -606,11 +605,11 @@ Hand them to: (who)
 No attack recipes. Plain language only. I will pick one to test.</pre>
   </div>
   <div class="prompt">
-    <div class="prompt-head"><span class="prompt-label">5 · Push the eval · <span class="where">Lovable</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="prompt-head"><span class="prompt-label">5 · Push the eval · <span class="where">Your build tool</span></span><button class="copy" type="button">Copy</button></div>
     <pre>People will type things that are not this product. Add a rule: if someone types "<span class="slot" data-slot="fail">PASTE YOUR FAILING INPUT</span>", do not play expert. Hand them to <span class="slot" data-slot="hand">PASTE WHO</span>. Show me that it refuses.</pre>
   </div>
   <div class="prompt">
-    <div class="prompt-head"><span class="prompt-label">6 · Board, if your app has none · <span class="where">Lovable</span></span><button class="copy" type="button">Copy</button></div>
+    <div class="prompt-head"><span class="prompt-label">6 · Board, if your app has none · <span class="where">Your build tool</span></span><button class="copy" type="button">Copy</button></div>
     <pre>Add a live leaderboard of what people are actually typing, so we can see their needs. Rank the asks. Everyone on this link should see the same list.</pre>
   </div>
 </section>
