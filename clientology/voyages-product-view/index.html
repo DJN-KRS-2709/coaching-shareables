@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Voyages: a product view and a first experiment</title>
+<meta name="description" content="A product review of Voyages (Customer Journey Guide) with a proposed six week Persona Builder pilot. Dejan Krstic, 9 December 2026.">
+<style>
+:root{
+  --ink:#1c1b22; --ink-2:#4a4855; --ink-3:#77747f;
+  --paper:#ffffff; --tint:#f6f5fa; --rule:#e6e3ee;
+  --accent:#5b3fd1; --accent-soft:#eeeafc;
+  --high:#b42318; --high-soft:#fdecea; --mid:#9a6700; --mid-soft:#fff6db; --ok:#1a7f4b;
+  --radius:14px;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.hero{background:linear-gradient(180deg,var(--tint),var(--paper));border-bottom:1px solid var(--rule)}
+header.hero .wrap{padding-top:64px;padding-bottom:48px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 18px;letter-spacing:-.01em}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--ink-2);margin:0 0 28px;max-width:680px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--ink-3)}
+.byline strong{color:var(--ink);font-weight:600}
+main .wrap{padding-top:40px;padding-bottom:64px}
+section{margin:0 0 56px;scroll-margin-top:20px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.2;margin:0 0 18px}
+h2 .n{color:var(--accent);font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.08em;display:block;margin-bottom:6px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 14px}
+.muted{color:var(--ink-2)}
+.summary{background:var(--accent-soft);border-radius:var(--radius);padding:26px 28px;margin:0 0 40px}
+.summary h2{font-size:22px;margin-bottom:10px}
+.summary p{margin:0;font-size:18px}
+nav.toc{border:1px solid var(--rule);border-radius:var(--radius);padding:20px 24px;margin:0 0 56px}
+nav.toc p{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px;font-weight:600}
+nav.toc ol{margin:0;padding:0;list-style:none;columns:2;column-gap:32px}
+nav.toc li{margin:0 0 6px;break-inside:avoid;font-size:15px}
+nav.toc a{text-decoration:none;color:var(--ink)}
+nav.toc a:hover{color:var(--accent)}
+dl.props{margin:0 0 16px;border-top:1px solid var(--rule)}
+dl.props div{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+dl.props dt{font-weight:600;color:var(--ink-2);font-size:15px}
+dl.props dd{margin:0}
+.table-wrap{overflow-x:auto;margin:0 0 16px;border:1px solid var(--rule);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{background:var(--tint);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.wide table{min-width:720px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 16px}
+.node{border:1px solid var(--rule);background:var(--paper);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px}
+.node small{display:block;font-weight:400;color:var(--ink-3);font-size:13px}
+.node.missing{border:1.5px dashed var(--high);color:var(--high);background:var(--high-soft)}
+.node.step{background:var(--accent-soft);border-color:transparent}
+.arrow{color:var(--ink-3);font-size:18px}
+ul.list,ol.list{margin:0 0 16px;padding-left:22px}
+ul.list li,ol.list li{margin:0 0 10px}
+ul.list li strong,ol.list li strong{color:var(--ink)}
+.gaps{display:grid;gap:14px;margin:0 0 16px}
+.gap{border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px}
+.gap-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+.gap-head h3{margin:0;flex:1 1 260px}
+.num{color:var(--accent);font-weight:700;margin-right:6px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.tag.high{color:var(--high);background:var(--high-soft)}
+.tag.mid{color:var(--mid);background:var(--mid-soft)}
+.gap p{margin:0 0 8px;color:var(--ink-2);font-size:16px}
+.gap p.move{margin:0;color:var(--ink)}
+.gap p.move b{color:var(--accent)}
+.callout{border-left:4px solid var(--accent);background:var(--tint);padding:18px 22px;border-radius:0 var(--radius) var(--radius) 0;margin:8px 0 16px}
+.callout b{display:block;margin-bottom:4px}
+.weeks{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.weeks li{border:1px solid var(--rule);border-radius:var(--radius);padding:16px 18px}
+.weeks .wk{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.weeks h3{margin:2px 0 6px}
+.weeks p{margin:0;color:var(--ink-2);font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.card{border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px}
+.card h3{margin-bottom:10px}
+.card ul{margin:0;padding-left:20px;font-size:15px}
+.card li{margin:0 0 8px}
+.sources{list-style:none;padding:0;margin:0;font-size:15px}
+.sources li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.sources span{color:var(--ink-3)}
+footer{border-top:1px solid var(--rule);color:var(--ink-3);font-size:14px}
+footer .wrap{padding-top:24px;padding-bottom:40px}
+@media (max-width:767px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  header.hero .wrap{padding-top:40px;padding-bottom:32px}
+  nav.toc ol{columns:1}
+  dl.props div{grid-template-columns:1fr;gap:2px}
+  .weeks,.cols{grid-template-columns:1fr}
+  .summary{padding:20px}
+  th,td{padding:10px 12px}
+}
+@media (min-width:1280px){ .wrap{max-width:900px} }
+@media print{
+  body{font-size:11pt;color:#000}
+  header.hero{background:none;border:0}
+  header.hero .wrap{padding:0 0 12pt}
+  nav.toc{display:none}
+  .wrap{max-width:none;padding:0}
+  main .wrap{padding:0}
+  section{margin-bottom:22pt}
+  .gap,.weeks li,.card,.table-wrap,.summary,.callout,tr{break-inside:avoid}
+  .table-wrap{overflow:visible}
+  .wide table{min-width:0}
+  a{color:#000}
+  .sources a::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
+  @page{margin:16mm}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Product review</p>
+    <h1>Voyages: a product view and a first experiment</h1>
+    <p class="lede">Who Voyages serves, what already works well, where the path from customer need to tested solution breaks, how AI agents could carry it further, and one six week experiment to start with.</p>
+    <div class="byline"><span><strong>Dejan Krstic</strong>, <a href="https://www.dejan-krstic.com">dejan-krstic.com</a></span><span>9 December 2026</span></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<div class="summary">
+  <h2>In short</h2>
+  <p>Voyages already has the hard parts of a CX design tool: customer needs as the spine of the data model, a rich persona page, a lifecycle view, and an AI guide that suggests and lets people confirm. The path stops at the solution. There is no record of a hypothesis or a test, and AI estimates sit next to research as equal sources. A persona building agent that follows the Clientology method, tags evidence and ends in a first test record is a small, concrete way to start closing that gap.</p>
+</div>
+
+<p class="muted">Based on the live Voyages workspace on 9 December 2026, our conversation on 24 November, and public pages of comparable tools.</p>
+
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#goals">1. Goals for the Guide</a></li>
+    <li><a href="#users">2. Who it serves</a></li>
+    <li><a href="#today">3. How Voyages works today</a></li>
+    <li><a href="#positioning">4. Positioning</a></li>
+    <li><a href="#strengths">5. What is strong</a></li>
+    <li><a href="#gaps">6. Product gaps</a></li>
+    <li><a href="#agents">7. AI and agent strategy</a></li>
+    <li><a href="#packaging">8. Packaging opportunities</a></li>
+    <li><a href="#metrics">9. Metrics that prove value</a></li>
+    <li><a href="#experiment">10. Proposed first experiment</a></li>
+  </ol>
+</nav>
+
+<section id="goals">
+  <h2><span class="n">01</span>Goals for the Guide</h2>
+  <dl class="props">
+    <div><dt>Ambition</dt><dd>The go-to CX design tool in Europe by the end of 2027.</dd></div>
+    <div><dt>The Guide</dt><dd>Walk product owners from data to hypotheses to a validated prototype, with AI agents and the Clientology methodology. Scope ends at the validated prototype.</dd></div>
+    <div><dt>The wish</dt><dd>A persona, plus a part that shows how to build the persona the best way, with agents that combine the methodology and AI.</dd></div>
+    <div><dt>Focus</dt><dd>Stay in design. AI serves the method, not a wider AI transformation.</dd></div>
+    <div><dt>Way of working</dt><dd>Start small with one experiment, then scale.</dd></div>
+  </dl>
+  <p>The methodology's characters give each agent a natural home. Fan covers persona and audience strategy, Translator covers insights, Mr. Meter covers measurement, and Clio AI is already the guide in the app.</p>
+</section>
+
+<section id="users">
+  <h2><span class="n">02</span>Who it serves and the jobs to be done</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>User</th><th>Job to be done</th><th>Voyages today</th></tr></thead>
+    <tbody>
+      <tr><td>CX or service design lead</td><td>Keep one trusted, living view of customers across teams, so no map starts from zero.</td><td>Strong. Personas, needs, insights, journeys and the lifecycle link up.</td></tr>
+      <tr><td>Product owner or manager</td><td>Know which need to work on next and prove a solution works before building it.</td><td>Strong up to the solution. No way yet to show it was tested.</td></tr>
+      <tr><td>Consultant or partner</td><td>Deliver the method the same way in every engagement, in less time.</td><td>The data model fits. The method is not yet built in as step by step guidance.</td></tr>
+      <tr><td>Academy participant</td><td>Practise the method on a real case and leave with work to show.</td><td>Not yet a product step.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="today">
+  <h2><span class="n">03</span>How Voyages works today</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Area</th><th>What the live workspace shows</th></tr></thead>
+    <tbody>
+      <tr><td>Size</td><td>7 personas in 3 folders, 4 journeys, 1 master journey, 168 needs, 194 insights, 58 solutions.</td></tr>
+      <tr><td>Personas</td><td>One scrolling page: avatar, quote, demographics, Share in Base, Strategic Matrix (ARPU, Digital), files, attitudes and motivations, needs as cards with barrier, gain point and solution chips, channels, packages, social sliders and brands. An orange dot marks insight suggestions to review.</td></tr>
+      <tr><td>Master journey</td><td>A lifecycle matrix with 6 phases and 16 subphases, an AI image row, and need cards with insight and solution counters. Works as a template.</td></tr>
+      <tr><td>Journeys</td><td>A canvas from the persona through need cards to solution cards, with branches and empty Add Solution slots. Details hold state, OKRs, priorities (Reach, Effort, Impact, Strategic Fit, Confidence, plus a Wild Card) and a Prototype URL.</td></tr>
+      <tr><td>Needs</td><td>One shared library with importance, counters and a Used count.</td></tr>
+      <tr><td>Insights</td><td>Type (barrier or gain point), emotion, significance, Reason (Why?), Description, Date found, Source, Markets, Tags, Used in.</td></tr>
+      <tr><td>Solutions</td><td>States from Discover to Live, channels, owner, tNPS, CSAT and CES entered by hand, plus Images, Figma, Documents and Links.</td></tr>
+      <tr><td>Clio AI</td><td>A context aware side panel with guided cards: add insights to needs, suggest insights, find duplicates, suggest solutions, similar solutions. On a journey it found existing insights that may fit 31 needs. Every change waits for Link or Doesn't fit.</td></tr>
+      <tr><td>Settings</td><td>Owner, Admin and User roles with folder scoped access, a monthly AI allowance, content translation, and MCP with per person access and an activity log. SSO, Integrations, Dashboard and Experience principles are marked Planned.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="flow" aria-label="Data flow in Voyages today">
+    <div class="node">Persona</div><span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node">Need</div><span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node">Insight<small>barrier or gain</small></div><span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node">Solution<small>Discover to Live</small></div><span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node missing">Tested?<small>no record yet</small></div>
+  </div>
+  <p>Journeys and the master journey place needs in time. The chain is solid until a solution exists, then it stops.</p>
+</section>
+
+<section id="positioning">
+  <h2><span class="n">04</span>Positioning</h2>
+  <p>Suggested positioning: for CX and product teams in Europe that design from customer needs, Voyages is the guide that turns the Clientology method into agents that build personas, journeys and tested solutions from the team's own evidence. Map tools record what a team knows. Voyages can show what it does not know yet, and teach the method along the way.</p>
+  <div class="table-wrap wide"><table>
+    <thead><tr><th>Tool</th><th>Known for</th><th>AI and agents today</th><th>Room for Voyages</th></tr></thead>
+    <tbody>
+      <tr><td>TheyDo</td><td>Enterprise journey management linked to opportunities, metrics and delivery.</td><td>Mining and Analyst agents. Skills that an admin defines once, with human approval. MCP read only, private beta.</td><td>No guided path to a tested prototype that I could find.</td></tr>
+      <tr><td>Smaply</td><td>Service design roots, journey repositories and portfolio prioritization.</td><td>Smaply AI builds journeys. Research Hub turns transcripts into quotes and evidence.</td><td>The method is taught in a separate course, outside the product.</td></tr>
+      <tr><td>UXPressia</td><td>Journey maps and personas with templates and an academy.</td><td>AI persona generator and simulator. An add-on brings source traceability.</td><td>Personas start from a typed brief, not from a needs model.</td></tr>
+      <tr><td>Miro</td><td>Where workshops happen. Journeys (beta) with Sidekick.</td><td>Personas from research on a board. Agents create journeys through MCP.</td><td>A general canvas with no needs library or memory across projects.</td></tr>
+      <tr><td>Dovetail</td><td>Research repository.</td><td>MCP read and write since May 2026. Agents route insights to other tools.</td><td>Stops at insights. Needs, personas and solutions live elsewhere.</td></tr>
+      <tr><td>Productboard Spark</td><td>Feedback to cited findings to opportunities to specs.</td><td>A full agent for product teams, with impact reviews rolling out.</td><td>Built for live feedback streams, not the design method or early discovery.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two patterns stand out. MCP is now common, so open access is expected rather than rare. And the leaders are moving from storing insight to governing its quality, as TheyDo's Skills (September 2026) and Spark's cited findings show. The method itself, packaged as agents, is the layer the others lack.</p>
+</section>
+
+<section id="strengths">
+  <h2><span class="n">05</span>What is strong</h2>
+  <ul class="list">
+    <li><strong>Needs as the spine.</strong> Persona, insight, solution and journey all hang off one stable customer need.</li>
+    <li><strong>A rich persona page.</strong> Share in Base, the Strategic Matrix, attitudes, channels and brands sit next to the needs and their evidence.</li>
+    <li><strong>A real lifecycle view.</strong> Six phases and sixteen subphases give teams one shared frame, reusable as a template.</li>
+    <li><strong>A trustworthy AI pattern.</strong> Clio suggests, shows match strength, and changes nothing until a person confirms. Its own estimates are labelled as estimates.</li>
+    <li><strong>Priorities with judgement.</strong> Journeys combine Reach, Effort, Impact, Strategic Fit and Confidence, and the Wild Card leaves room for a strategic bet.</li>
+    <li><strong>Governed openness.</strong> MCP with per person access and an activity log, roles with folder scoped access, and a monthly AI allowance.</li>
+    <li><strong>A method with a name.</strong> The canvas characters, academy and community give Voyages a story a tool vendor cannot copy quickly.</li>
+  </ul>
+</section>
+
+<section id="gaps">
+  <h2><span class="n">06</span>Product gaps</h2>
+  <div class="gaps">
+    <article class="gap"><div class="gap-head"><h3><span class="num">1</span>No record of a hypothesis or test</h3><span class="tag high">Highest</span></div>
+      <p>Solutions move from Discover to Live, but nothing captures what was assumed, how it was tested or what was learned. The Guide promises a validated prototype, and today the app cannot show one.</p>
+      <p class="move"><b>Move:</b> a light Experiment object (hypothesis, method, threshold, result, decision) linked to a need and a solution, using the Prototype URL that already exists.</p></article>
+    <article class="gap"><div class="gap-head"><h3><span class="num">2</span>Estimates and evidence share one field</h3><span class="tag high">High</span></div>
+      <p>Evidence is only the Source field, and one of the five sources is a Clio market estimate created by the AI. Reason and Description are often empty.</p>
+      <p class="move"><b>Move:</b> an evidence level on every insight and persona trait (research, Clio estimate, team assumption), shown wherever it is used.</p></article>
+    <article class="gap"><div class="gap-head"><h3><span class="num">3</span>A large library with little use</h3><span class="tag high">High</span></div>
+      <p>Most of the 168 needs show Used 0x, and English and Czech are mixed. A new team faces a big list with no path through it.</p>
+      <p class="move"><b>Move:</b> start from a persona or a journey and let Clio propose the few needs that fit, with clean up for unused ones.</p></article>
+    <article class="gap"><div class="gap-head"><h3><span class="num">4</span>Priority lives on journeys only</h3><span class="tag mid">Medium</span></div>
+      <p>The priority scoring sits on journeys, not on solutions, and the score on journey cards is not explained.</p>
+      <p class="move"><b>Move:</b> show how the score is built, and let solutions carry their own priority so teams can rank what to test first.</p></article>
+    <article class="gap"><div class="gap-head"><h3><span class="num">5</span>Measurement is typed by hand</h3><span class="tag mid">Medium</span></div>
+      <p>tNPS, CSAT and CES are entered manually, with no date and no link to a test.</p>
+      <p class="move"><b>Move:</b> date each value and tie it to an Experiment, which gives Mr. Meter a real home in the app.</p></article>
+    <article class="gap"><div class="gap-head"><h3><span class="num">6</span>Clio has no open prompt</h3><span class="tag mid">Medium</span></div>
+      <p>Guided cards keep Clio focused, which is good. Teams still cannot ask a question about the persona or journey they are looking at.</p>
+      <p class="move"><b>Move:</b> a scoped Ask Clio on the open object, with the same evidence rules and confirm step.</p></article>
+    <article class="gap"><div class="gap-head"><h3><span class="num">7</span>Data in and out</h3><span class="tag mid">Medium</span></div>
+      <p>I saw no import or export, Integrations is Planned, and the Copilot Studio connector returned an error (503). The PRD and Experience principles are not in the app yet.</p>
+      <p class="move"><b>Move:</b> import raw research first, since every persona starts there.</p></article>
+  </div>
+  <p class="muted">Two smaller things: journeys open at 39% zoom, and a view-only banner appeared for a person listed as Admin.</p>
+</section>
+
+<section id="agents">
+  <h2><span class="n">07</span>AI and agent strategy</h2>
+  <p>Encode the method as agents, and let Clio run them with the suggest and confirm pattern it already uses. Build in this order.</p>
+  <div class="flow" aria-label="Agent build order">
+    <div class="node step">1 Persona builder<small>first step</small></div><span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node step">2 Evidence agent<small>tags and audits</small></div><span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node step">3 Guide actions<small>frame, hypothesise, test, learn</small></div><span class="arrow" aria-hidden="true">&rarr;</span>
+    <div class="node step">4 Open agents<small>via MCP</small></div>
+  </div>
+  <ol class="list">
+    <li><strong>Persona builder (Fan).</strong> Turns raw research into insights, groups needs into a persona and fills the real persona fields, from quote and attitudes to Share in Base and the Strategic Matrix. Every field carries a tag: research, Clio estimate or team assumption. It ends by turning the persona's riskiest assumptions into a first test.</li>
+    <li><strong>Evidence agent.</strong> Keeps the tags honest across the workspace, finds duplicates, and flags personas and needs that rest mostly on estimates.</li>
+    <li><strong>Guide actions after a solution.</strong> Frame the problem, write the hypothesis, plan the test, read the result, all stored in the Experiment object. This is the path to a validated prototype.</li>
+    <li><strong>Open agents over MCP.</strong> A team's own ChatGPT, Claude or Copilot runs the same method against Voyages. Every write goes through the same confirm step and shows up in the activity log.</li>
+  </ol>
+  <div class="callout"><b>The lasting asset</b>The method written as versioned agent instructions that Clientology owns. A partner in Serbia and a client in Prague would run the same method to the same quality bar, whatever model sits underneath.</div>
+</section>
+
+<section id="packaging">
+  <h2><span class="n">08</span>Packaging opportunities</h2>
+  <ul class="list">
+    <li><strong>Cohort workspace.</strong> Each academy group gets a time boxed workspace for one real project, with the Persona builder switched on, and can continue in a team workspace afterwards.</li>
+    <li><strong>Seeded workspace.</strong> The findings of a CX AI Scan land in a new workspace as insights tagged by evidence level, so a team starts with its own data instead of an empty screen.</li>
+    <li><strong>Partner tenant.</strong> One partner account holds many client workspaces, with the method's agent instructions locked and versioned by Clientology for consistent delivery.</li>
+  </ul>
+  <p class="muted">For partners outside the Czech Republic, Clio and the content need to work well in the local language. Translated content is read only today.</p>
+</section>
+
+<section id="metrics">
+  <h2><span class="n">09</span>Metrics that prove value</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Metric</th><th>What it shows</th></tr></thead>
+    <tbody>
+      <tr><td>Time to first persona with evidence</td><td>Whether a new team gets value in its first session</td></tr>
+      <tr><td>Share of persona fields tagged as research</td><td>Whether personas rest on evidence or estimates</td></tr>
+      <tr><td>Clio suggestions accepted, edited, rejected</td><td>Whether people trust the agent</td></tr>
+      <tr><td>Share of library needs used by a persona or journey</td><td>Whether the library is curated and alive</td></tr>
+      <tr><td>Solutions with a completed Experiment</td><td>Whether the Guide reaches a tested solution</td></tr>
+      <tr><td>Weekly active contributors per workspace</td><td>Whether use spreads beyond the CX team</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Targets follow a baseline measured in the first week of the experiment.</p>
+</section>
+
+<section id="experiment">
+  <h2><span class="n">10</span>Proposed first experiment: the Persona Builder pilot</h2>
+  <p>Six weeks, one agent, one question: can the Clientology method plus AI produce a better persona, faster, with every field traced to its evidence?</p>
+  <dl class="props">
+    <div><dt>In scope</dt><dd>One flow: raw research to insights to needs to a persona in the real Voyages fields, each tagged research, Clio estimate or team assumption, with Clio's confirm step. It closes with a short test plan for the persona's riskiest assumptions, kept as a simple Experiment record. Runs first through Voyages MCP, so no new screens are needed to start.</dd></div>
+    <div><dt>Out of scope</dt><dd>New UI, the full post solution actions, and client data. The pilot runs in a sandbox workspace.</dd></div>
+    <div><dt>Why this one</dt><dd>It answers the wish for agents that help build personas the best way, stays in design, and gives the first Experiment record a real use.</dd></div>
+  </dl>
+  <h3 style="margin-top:28px">Six week plan</h3>
+  <ol class="weeks">
+    <li><span class="wk">Week 1</span><h3>Method and baseline</h3><p>Walk through how a good persona is built in the Clientology method and what a weak one looks like. Pick two sandbox cases. Time a manual persona build as the baseline and agree targets.</p></li>
+    <li><span class="wk">Week 2</span><h3>Encode the method</h3><p>Write the agent's rules against the real persona and insight fields, including the three evidence tags. Build a test set of 10 cases to judge it on.</p></li>
+    <li><span class="wk">Week 3</span><h3>Run and tune</h3><p>Run the agent on the sandbox through MCP. Each output gets a method review. Fix what fails.</p></li>
+    <li><span class="wk">Week 4</span><h3>Pilot with real users</h3><p>Two or three consultants or one small academy group build personas with the agent, compared with the week 1 baseline.</p></li>
+    <li><span class="wk">Week 5</span><h3>Measure</h3><p>Collect the success measures and run short interviews. Compare agent and manual personas in a blind review.</p></li>
+    <li><span class="wk">Week 6</span><h3>Decide</h3><p>Review results together. Choose to build it into Clio as a card, extend to the post solution actions, or stop. A short product spec for the chosen path.</p></li>
+  </ol>
+  <div class="cols">
+    <div class="card"><h3>Dejan brings</h3><ul>
+      <li>Product framing, agent design, prompt and evaluation work</li>
+      <li>The weekly plan, the measures and the decision summary</li>
+      <li>A product spec for Clio if the pilot works</li></ul></div>
+    <div class="card"><h3>Clientology brings</h3><ul>
+      <li>The method, plus time for the week 1 walkthrough and the week 3 and 5 reviews</li>
+      <li>A sandbox workspace with MCP access</li>
+      <li>Two or three consultants or academy participants for week 4</li></ul></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Success measure</th><th>How it is judged</th></tr></thead>
+    <tbody>
+      <tr><td>Faster</td><td>Time to first persona against the week 1 baseline</td></tr>
+      <tr><td>Better</td><td>Blind review of agent and manual personas against the method's own criteria</td></tr>
+      <tr><td>Evidence based</td><td>Share of persona fields tagged as research, and estimates clearly marked</td></tr>
+      <tr><td>Trusted</td><td>Share of agent suggestions accepted or edited rather than rejected</td></tr>
+      <tr><td>Wanted</td><td>Whether participants would use it again, and why</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>At the end</b>Measured results, a first Experiment record in use, and a clear go or no go on building the Persona builder into Clio.</div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.customerjourneyguide.com/clioai">Clio AI, Customer Journey Guide</a> <span>customerjourneyguide.com</span></li>
+    <li><a href="https://www.theydo.com/blog/webinars/your-clean-up-shift-is-over-journey-management-just-got-the-skills-to-scale">TheyDo September 2026 product update: Skills</a> <span>theydo.com, 16 Sep 2026</span></li>
+    <li><a href="https://www.theydo.com/help-center/ai-in-theydo/theydo-agent/theydo-mcp-read-only">TheyDo MCP (read only)</a> <span>theydo.com</span></li>
+    <li><a href="https://www.smaply.com/pricing">Smaply plans and features</a> <span>smaply.com</span></li>
+    <li><a href="https://uxpressia.com/pricing">UXPressia plans and AI features</a> <span>uxpressia.com</span></li>
+    <li><a href="https://help.miro.com/hc/en-us/articles/40518638586258-Journeys-Beta">Miro Journeys (beta)</a> <span>help.miro.com</span></li>
+    <li><a href="https://dovetail.com/changelog/dovetail-mcp-server-upgrade/">Dovetail MCP server upgrade</a> <span>dovetail.com, 26 May 2026</span></li>
+    <li><a href="https://support.productboard.com/hc/en-us/articles/44571897288723-Productboard-Spark">Productboard Spark</a> <span>support.productboard.com</span></li>
+  </ul>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap">Dejan Krstic, <a href="https://www.dejan-krstic.com">dejan-krstic.com</a>. Prepared for Andrea Nuttall and the Clientology team, 9 December 2026.</div></footer>
+</body>
+</html>
